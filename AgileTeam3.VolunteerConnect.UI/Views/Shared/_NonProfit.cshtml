@@ -1,0 +1,139 @@
+﻿@using Microsoft.AspNetCore.Http;
+@inject IHttpContextAccessor HttpContextAccessor
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Volunteer Connect</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/NonProfit.css" asp-append-version="true" />
+    <script type="text/javascript" language="javascript" src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" />
+
+</head>
+<body>
+    <header>
+
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-dark border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand text-light" asp-area="" asp-controller="Home" asp-action="Index">VolunteerConnect</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="NonProfit" asp-action="Index">Nonprofit Organizations</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="JobListing" asp-action="Index">Volunteer Opportunities</a>
+                        </li>
+
+
+                    </ul>
+
+                    <!--login-->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            @{
+                                AgileTeam3.VolunteerConnect.BL.UserProfileManager.Seed();
+                                var fullname = HttpContextAccessor.HttpContext?.Session.GetString("fullname");
+                                if (fullname != null) fullname = fullname.Replace("\"", "");
+                            }
+                            <a class="nav-link text-light">@fullname</a>
+                        </li>
+                    </ul>
+
+                    <div class="userDropDown navbar-nav ms-auto">
+                        <div class="nav-item dropdown">
+
+                            <a class="text-light btn btn-secondary dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Menu
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    @if (HttpContextAccessor.HttpContext?.Session.GetObject<UserProfileManager>("user") != null)
+                                    {
+                                        <a asp-controller="User" asp-action="Logout" class="dropdown-item nav-link ">Logout</a>
+
+                                        <a asp-controller="User" asp-action="Browse" class="dropdown-item nav-link">My Profile</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="User" asp-action="Login" class="dropdown-item nav-link ">Login</a>
+                                        <a asp-controller="User" asp-action="CreateNonRecruiter" class="dropdown-item nav-link ">Sign Up User</a>
+                                        <a asp-controller="User" asp-action="Create" class="dropdown-item nav-link ">Sign Up Recruiter</a>
+                                    }
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid">
+        <div class="row">
+            <!--sidebar-->
+            <div class="col-md-2 sidebar rounded-top">
+         
+       
+                <div class="header p-2">
+                    <h4>Saved Jobs</h4>
+                </div>
+                <div>
+                    @await Component.InvokeAsync("SavedJobsComponent")
+                </div>
+
+            </div>
+
+            <div class="col-md-9 main body-content rounded-top">
+                <div class="header rounded-top p-2">
+                    <h4>@ViewBag.Title</h4>
+                </div>
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - AgileTeam3.VolunteerConnect.UI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+<script type="text/javascript">
+
+    function AddToSavedJobs(id) {
+        //get the number add it 1 and then put it back to the screen
+
+        $.get("/SavedJobs/Add/" + id, function (data) {
+            var savedcount = parseInt($("#savedcount").val()) + 1;
+            $("#savedcount").val(savedcount);
+            $("#savedjobscountdisp").text(savedcount + " items");
+            console.log(savedcount + " items")
+        });
+
+    }
+
+</script>

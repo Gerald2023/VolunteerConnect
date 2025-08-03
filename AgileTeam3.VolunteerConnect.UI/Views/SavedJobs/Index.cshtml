@@ -1,0 +1,73 @@
+﻿@* @model AgileTeam3.VolunteerConnect.BL.Models.SavedJobs
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<table id="myData" class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Items[0].Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Items[0].Description)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Items) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+ *@
+
+@model List<AgileTeam3.VolunteerConnect.BL.Models.Job_Listing>
+
+@{
+    ViewData["Title"] = "Saved Jobs";
+}
+
+
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var jobListing in Model)
+        {
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@jobListing.Title</h5>
+                        <p class="card-text">@jobListing.Description</p>
+                        <a class="btn btn-sm btn-primary" asp-route-id="@jobListing.Id" asp-action="Details">Details</a>
+                        <a class="btn btn-sm btn-primary" asp-route-id="@jobListing.Id" asp-action="Delete">Dete</a>
+
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+else
+{
+    <p>No saved job listings found.</p>
+}

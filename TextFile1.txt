@@ -1,0 +1,9 @@
+Use the following to do the scaffolding for the PL:
+
+Install-Package Microsoft.EntityFrameworkCore.SqlServer
+
+Install-Package Microsoft.EntityFrameworkCore.Tools
+
+Install-Package Microsoft.VisualStudio.Web.CodeGeneration.Design
+
+Scaffold-DbContext "Server=(localdb)\MSSQLLocalDB;Database=AgileTeam3.VolunteerConnect.DB;Integrated Security=True" Microsoft.EntityFrameworkCore.SqlServer -Context VolunteerConnectEntities -UseDatabaseNames -force

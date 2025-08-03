@@ -1,0 +1,14 @@
+﻿@model IEnumerable<AgileTeam3.VolunteerConnect.BL.Models.Nonprofit_Business>
+
+<ul>
+
+    @foreach (var business in Model)
+    {
+        <li>
+            <a asp-controller="JobListing"
+               asp-action="Browse"
+               asp-route-id="@business.Id">@business.Name</a>
+
+        </li>
+    }
+</ul>

@@ -1,0 +1,28 @@
+﻿@model IEnumerable<AgileTeam3.VolunteerConnect.BL.Models.Nonprofit_Business>
+
+@{
+    Layout = "~/Views/Shared/_NonProfit.cshtml";
+}
+
+
+<br/>
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-5">
+            <div class="card mb-2">
+                <div class="card-header header">
+                    <h6>@item.Name</h6>
+                </div>
+                <div class="card-img">
+                    <img src="~/images/@item.ImagePath"
+                    class="imageprop"/>
+                </div>
+
+                <div class="card-footer">
+                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-controller="JobListing" asp-action="Browse">See Volunteer Opportunities</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

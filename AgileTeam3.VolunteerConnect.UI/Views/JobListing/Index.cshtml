@@ -1,0 +1,47 @@
+﻿@model IEnumerable<AgileTeam3.VolunteerConnect.BL.Models.Job_Listing>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<br />
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-5">
+            <div class="card mb-3">
+                <div class="card-header header">
+                    <h5>@item.Title</h5>
+                    <h6>@item.Name</h6>
+                </div>
+                <br />
+                <div class="card-img">
+                    <img src="~/images/@item.ImagePath" />
+                </div>
+
+                <div class="card-footer">
+                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Details">Details</a>
+                  @*   <a class="btn btn-sm btn-primary" asp-controller="JobListing" asp-action="SaveJobListing">Save</a> *@
+   
+                        <button class="btn btn-sm btn-primary"
+                                onclick="AddToSavedJobs(@item.Id)">
+                            Save
+                        </button>
+
+                    
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script type="text/javascript" class="init">
+    $.noConflict();
+    jQuery(document).ready(function ($) {
+        $('#myData').DataTable({
+            "lengthMenu": [[5, 10, 25, 30, -1], [5, 10, 25, 30, "All"]]
+        });
+    });
+</script>
+

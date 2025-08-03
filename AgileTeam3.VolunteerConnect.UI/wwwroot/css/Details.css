@@ -1,0 +1,56 @@
+﻿
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+body {
+    background-image: url('../images/blue2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top;
+}
+
+.bg-dark {
+    background: linear-gradient(90deg,rgb(64,121,145) 0%, rgb(169,196,221) 35%);
+}
+
+
+
+.header {
+    margin: 0px;
+    margin-top: 0;
+    padding: 0px;
+    background-color: #a9c4dd;
+    color: white;
+    text-align: center;
+}
+
+    .header h1, .header h2, .header h3, .header h4, .header h5 {
+        color: rgb(26, 111, 131);
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif''
+    }
+
+
+.col-md-9 {
+    margin: auto;
+}
+
+.card.mb-3{
+    padding-block: 15px;
+    padding-left: 15px;
+}
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AgileTeam3.VolunteerConnect.BL.Models\AgileTeam3.VolunteerConnect.BL.Models.csproj" />
+    <ProjectReference Include="..\AgileTeam3.VolunteerConnect.PL\AgileTeam3.VolunteerConnect.PL.csproj" />
+  </ItemGroup>
+
+</Project>

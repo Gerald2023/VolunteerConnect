@@ -1,0 +1,86 @@
+﻿html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+body {
+    background-image: url('../images/blue2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top;
+}
+
+.bg-dark {
+    background: linear-gradient(90deg,rgb(64,121,145) 0%, rgb(169,196,221) 35%);
+}
+
+
+
+.card-img {
+    height: 215px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+img {
+    padding-left: 2px;
+    padding-top: 2px;
+}
+
+.header {
+    margin: 0px;
+    padding: 0px;
+    background-color: rgb(169, 213, 221);
+}
+
+    .header h1, .header h2, .header h3, .header h4, .header h5 {
+        margin: 0px;
+        padding: 0px;
+        color: white;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif''
+    }
+
+.main {
+    margin: 0px;
+    margin-left: 384px;
+    padding: 0px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(20, 116, 135);
+}
+
+
+.table th {
+    background-color: rgb(169, 213, 221);
+    color:white;
+}
+
+.table tr:nth-child(even) {
+    background-color: rgb(169, 213, 221);
+}
+
+
+
+
+
+div.dataTables_filter, div.dataTables_lengthm, .dataTables_wrapper {
+    padding: 5px;
+}
+
+option:checked {
+    background-color: rgba(76 114 193, .25);
+}

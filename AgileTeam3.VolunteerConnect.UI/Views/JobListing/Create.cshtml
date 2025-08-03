@@ -1,0 +1,51 @@
+﻿@model AgileTeam3.VolunteerConnect.UI.ViewModels.JobListingVM
+
+@{
+    ViewData["Title"] = "Volunteer Opportunity";
+    Layout = "~/Views/Shared/_JobListing.cshtml";
+}
+
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="jobListing.Title" class="control-label"></label>
+                <input asp-for="jobListing.Title" class="form-control" />
+                <span asp-validation-for="jobListing.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="jobListing.Location" class="control-label"></label>
+                <input asp-for="jobListing.Location" class="form-control" />
+                <span asp-validation-for="jobListing.Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="jobListing.Date" class="control-label"></label>
+                <input asp-for="jobListing.Date" class="form-control" />
+                <span asp-validation-for="jobListing.Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="jobListing.Name" class="control-label"></label>
+                <select asp-for="jobListing.nonProfitId" class="form-control"
+                asp-items="@(new SelectList(Model.Nonprofit_Businesses, "Id", "Name", "ImagePath"))"></select>
+                <span asp-validation-for="jobListing.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="jobListing.Description" class="control-label"></label>
+                 <input asp-for="jobListing.Description" class="form-control" />
+                 <span asp-validation-for="jobListing.Description" class="text-danger"></span>
+            </div>
+            <br/>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
